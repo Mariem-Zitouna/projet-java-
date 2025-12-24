@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="controllers.CandidatsOffreController"
+            styleClass="root-pane">
+    
+    <top>
+        <HBox styleClass="content-container" alignment="CENTER_LEFT" spacing="20" 
+              style="-fx-background-color: linear-gradient(to right, #8E44AD, #A569BD); -fx-padding: 20;">
+            <Button text="← Retour" styleClass="btn-outline"
+                    style="-fx-text-fill: white; -fx-border-color: white;"
+                    onAction="#handleRetour"/>
+            <Text text="👥" style="-fx-font-size: 32px;"/>
+            <Label fx:id="lblTitreOffre" text="Candidats" 
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+        </HBox>
+    </top>
+    
+    <center>
+        <VBox spacing="20" styleClass="padding-large">
+            <Label fx:id="lblNbCandidats" text="0 candidat(s)" styleClass="title-small"/>
+            
+            <TableView fx:id="tableCandidats" styleClass="table-view" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn text="CIN" prefWidth="100" fx:id="colCIN"/>
+                    <TableColumn text="Nom" prefWidth="150" fx:id="colNom"/>
+                    <TableColumn text="Prénom" prefWidth="150" fx:id="colPrenom"/>
+                    <TableColumn text="Email" prefWidth="200" fx:id="colEmail"/>
+                    <TableColumn text="Téléphone" prefWidth="130" fx:id="colTelephone"/>
+                    <TableColumn text="Type" prefWidth="100" fx:id="colType"/>
+                </columns>
+            </TableView>
+            
+            <HBox spacing="15">
+                <Button fx:id="btnWishlist" text="⭐ Ajouter à la wishlist" 
+                        styleClass="btn-success" onAction="#handleWishlist" disable="true"/>
+                <Button fx:id="btnSupprimer" text="🗑️ Retirer candidature" 
+                        styleClass="btn-danger" onAction="#handleSupprimer" disable="true"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Text?>
+
+<VBox xmlns="http://javafx.com/javafx/17" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="controllers.LoginController"
+      alignment="CENTER" 
+      spacing="30" 
+      styleClass="root-pane"
+      prefWidth="600" 
+      prefHeight="550">
+    
+    <!-- Container principal -->
+    <VBox alignment="CENTER" spacing="30" styleClass="content-container" maxWidth="450">
+        
+        <!-- Icône et Titre -->
+        <VBox alignment="CENTER" spacing="15">
+            <Text fx:id="iconText" text="👤" style="-fx-font-size: 56px;"/>
+            <Label fx:id="lblTitle" 
+                   text="Connexion Candidat" 
+                   styleClass="title-medium"/>
+            <Label text="Accédez à votre espace personnel" 
+                   styleClass="subtitle"/>
+        </VBox>
+        
+        <!-- Formulaire -->
+        <VBox spacing="20" alignment="CENTER">
+            
+            <!-- Champ Email -->
+            <VBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="📧 Email" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="txtEmail" 
+                           promptText="exemple@email.com"
+                           prefWidth="400"/>
+            </VBox>
+            
+            <!-- Champ Mot de passe -->
+            <VBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="🔒 Mot de passe" style="-fx-font-weight: bold;"/>
+                <PasswordField fx:id="txtPassword" 
+                               promptText="Entrez votre mot de passe"
+                               prefWidth="400"/>
+            </VBox>
+            
+            <!-- Message d'erreur -->
+            <Label fx:id="lblError" 
+                   text="" 
+                   styleClass="label-danger"
+                   wrapText="true"
+                   visible="false"/>
+            
+        </VBox>
+        
+        <!-- Bouton Connexion -->
+        <Button fx:id="btnLogin" 
+                text="CONNEXION" 
+                styleClass="btn-primary"
+                onAction="#handleLogin"
+                minWidth="400"
+                prefHeight="45"/>
+        
+        <!-- Lien inscription -->
+        <Label fx:id="lblRegisterLink" 
+               text="Pas encore de compte ? Inscrivez-vous" 
+               style="-fx-text-fill: #4A90E2; -fx-cursor: hand; -fx-underline: true;"
+               onMouseClicked="#handleGoToRegister"/>
+        
+        <!-- Bouton retour -->
+        <Button fx:id="btnBack" 
+                text="← Retour" 
+                styleClass="btn-back"
+                onAction="#handleBack"/>
+        
+    </VBox>
+    
+</VBox>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="controllers.CreerOffreController"
+            styleClass="root-pane">
+    
+    <top>
+        <HBox styleClass="content-container" alignment="CENTER_LEFT" spacing="20" 
+              style="-fx-background-color: linear-gradient(to right, #8E44AD, #A569BD); -fx-padding: 20;">
+            <Button text="← Retour" 
+                    styleClass="btn-outline"
+                    style="-fx-text-fill: white; -fx-border-color: white;"
+                    onAction="#handleRetour"/>
+            <Text text="➕" style="-fx-font-size: 32px;"/>
+            <Label text="Créer une nouvelle offre" 
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+        </HBox>
+    </top>
+    
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="root-pane">
+            <VBox spacing="25" styleClass="padding-large">
+                
+                <VBox spacing="20" styleClass="content-container" maxWidth="700">
+                    <Label text="Informations générales" styleClass="title-small"/>
+                    
+                    <GridPane hgap="15" vgap="15">
+                        <Label text="Titre *" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <TextField fx:id="txtTitre" promptText="Ex: Développeur Java" prefWidth="400" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                        
+                        <Label text="Type *" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <ComboBox fx:id="comboType" promptText="Sélectionnez le type" prefWidth="400" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                        
+                        <Label text="Description *" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                        <TextArea fx:id="txtDescription" promptText="Décrivez l'offre..." prefWidth="400" prefHeight="100" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                    </GridPane>
+                </VBox>
+                
+                <VBox fx:id="containerSpecific" spacing="20" styleClass="content-container" maxWidth="700">
+                    <Label text="Informations spécifiques" styleClass="title-small"/>
+                    
+                    <GridPane hgap="15" vgap="15">
+                        <Label fx:id="lblField1" text="Champ 1" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <TextField fx:id="txtField1" prefWidth="400" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                        
+                        <Label fx:id="lblField2" text="Champ 2" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <TextField fx:id="txtField2" prefWidth="400" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    </GridPane>
+                </VBox>
+                
+                <Label fx:id="lblError" text="" styleClass="label-danger" visible="false"/>
+                
+                <HBox spacing="15">
+                    <Button text="✅ Publier l'offre" 
+                            styleClass="btn-success"
+                            onAction="#handlePublier"
+                            prefWidth="200"/>
+                    <Button text="🔄 Réinitialiser" 
+                            styleClass="btn-outline"
+                            onAction="#handleReset"/>
+                </HBox>
+                
+            </VBox>
+        </ScrollPane>
+    </center>
+    
+</BorderPane>

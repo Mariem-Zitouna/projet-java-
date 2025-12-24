@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="controllers.ForumController"
+            styleClass="root-pane">
+    
+    <top>
+        <HBox styleClass="content-container" alignment="CENTER_LEFT" spacing="20" 
+              style="-fx-background-color: linear-gradient(to right, #4A90E2, #8E44AD); -fx-padding: 20;">
+            <Button text="← Retour" styleClass="btn-outline"
+                    style="-fx-text-fill: white; -fx-border-color: white;"
+                    onAction="#handleRetour"/>
+            <Text text="💬" style="-fx-font-size: 32px;"/>
+            <Label text="Forum de discussion" 
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+        </HBox>
+    </top>
+    
+    <center>
+        <VBox spacing="20" styleClass="padding-large">
+            
+            <!-- Messages -->
+            <VBox spacing="10">
+                <Label text="💬 Messages récents" styleClass="title-small"/>
+                <ListView fx:id="listMessages" 
+                          styleClass="list-view"
+                          prefHeight="400"
+                          VBox.vgrow="ALWAYS"/>
+            </VBox>
+            
+            <!-- Nouveau message -->
+            <VBox spacing="15" styleClass="content-container">
+                <Label text="✍️ Publier un message" styleClass="title-small"/>
+                
+                <TextArea fx:id="txtMessage" 
+                          promptText="Écrivez votre message ici..."
+                          wrapText="true"
+                          prefHeight="100"/>
+                
+                <HBox spacing="10">
+                    <Button text="📤 Publier" 
+                            styleClass="btn-success"
+                            onAction="#handlePublier"
+                            prefWidth="150"/>
+                    <Button text="🔄 Rafraîchir" 
+                            styleClass="btn-outline"
+                            onAction="#handleRefresh"/>
+                </HBox>
+            </VBox>
+            
+        </VBox>
+    </center>
+</BorderPane>

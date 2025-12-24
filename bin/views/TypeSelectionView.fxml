@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Text?>
+
+<VBox xmlns="http://javafx.com/javafx/17" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="controllers.TypeSelectionController"
+      alignment="CENTER" 
+      spacing="30" 
+      styleClass="root-pane"
+      prefWidth="700" 
+      prefHeight="600">
+    
+    <!-- Container principal -->
+    <VBox alignment="CENTER" spacing="40" styleClass="content-container" maxWidth="600">
+        
+        <!-- Titre dynamique -->
+        <Label fx:id="lblTitle" 
+               text="Connectez-vous en tant que..." 
+               styleClass="title-medium"/>
+        
+        <!-- Sous-titre -->
+        <Label text="Sélectionnez votre profil pour continuer" 
+               styleClass="subtitle"/>
+        
+        <!-- Cartes de sélection -->
+        <HBox spacing="30" alignment="CENTER">
+            
+            <!-- Card Candidat -->
+            <VBox alignment="CENTER" 
+                  spacing="20" 
+                  styleClass="card"
+                  onMouseClicked="#handleCandidatSelection"
+                  prefWidth="250" 
+                  prefHeight="200">
+                
+                <Text text="👤" style="-fx-font-size: 64px;"/>
+                <Label text="CANDIDAT" styleClass="title-small"/>
+                <Label text="Étudiant ou Alumni" 
+                       styleClass="subtitle" 
+                       wrapText="true" 
+                       alignment="CENTER"/>
+                
+            </VBox>
+            
+            <!-- Card Entreprise -->
+            <VBox alignment="CENTER" 
+                  spacing="20" 
+                  styleClass="card"
+                  onMouseClicked="#handleEntrepriseSelection"
+                  prefWidth="250" 
+                  prefHeight="200">
+                
+                <Text text="🏢" style="-fx-font-size: 64px;"/>
+                <Label text="ENTREPRISE" styleClass="title-small"/>
+                <Label text="Recruteur" 
+                       styleClass="subtitle" 
+                       wrapText="true" 
+                       alignment="CENTER"/>
+                
+            </VBox>
+            
+        </HBox>
+        
+        <!-- Bouton retour -->
+        <Button fx:id="btnBack" 
+                text="← Retour à l'accueil" 
+                styleClass="btn-back"
+                onAction="#handleBack"/>
+        
+    </VBox>
+    
+</VBox>

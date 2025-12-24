@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="controllers.MesCandidaturesController"
+            styleClass="root-pane">
+    
+    <!-- Header -->
+    <top>
+        <HBox styleClass="content-container" alignment="CENTER_LEFT" spacing="20" 
+              style="-fx-background-color: linear-gradient(to right, #4A90E2, #5FA3E8); -fx-padding: 20;">
+            <Button text="← Retour" 
+                    styleClass="btn-outline"
+                    style="-fx-text-fill: white; -fx-border-color: white;"
+                    onAction="#handleRetour"/>
+            <Text text="📝" style="-fx-font-size: 32px;"/>
+            <Label text="Mes candidatures" 
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+        </HBox>
+    </top>
+    
+    <!-- Contenu central -->
+    <center>
+        <VBox spacing="20" styleClass="padding-large">
+            
+            <!-- Statistique -->
+            <HBox spacing="30" alignment="CENTER">
+                <VBox styleClass="stats-card" spacing="10" alignment="CENTER" prefWidth="250">
+                    <Label text="Candidatures actives" styleClass="title"/>
+                    <Label fx:id="lblNbCandidatures" 
+                           text="0" 
+                           styleClass="value"/>
+                </VBox>
+            </HBox>
+            
+            <!-- TableView des candidatures -->
+            <VBox spacing="15" VBox.vgrow="ALWAYS">
+                <Label text="Liste de vos candidatures" styleClass="title-small"/>
+                
+                <TableView fx:id="tableCandidatures" 
+                           styleClass="table-view"
+                           VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn text="Titre de l'offre" prefWidth="250" fx:id="colTitre"/>
+                        <TableColumn text="Type" prefWidth="130" fx:id="colType"/>
+                        <TableColumn text="Entreprise" prefWidth="180" fx:id="colEntreprise"/>
+                        <TableColumn text="Date candidature" prefWidth="130" fx:id="colDate"/>
+                        <TableColumn text="Statut" prefWidth="100" fx:id="colStatut"/>
+                    </columns>
+                </TableView>
+            </VBox>
+            
+            <!-- Boutons d'action -->
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <Button fx:id="btnVoirDetails" 
+                        text="👁️ Voir détails de l'offre" 
+                        styleClass="btn-outline"
+                        onAction="#handleVoirDetails"
+                        disable="true"/>
+                
+                <Button fx:id="btnRetirer" 
+                        text="🗑️ Retirer ma candidature" 
+                        styleClass="btn-danger"
+                        onAction="#handleRetirer"
+                        disable="true"/>
+                
+                <Region HBox.hgrow="ALWAYS"/>
+                
+                <Label fx:id="lblInfo" 
+                       text="" 
+                       styleClass="label-info"/>
+            </HBox>
+            
+        </VBox>
+    </center>
+    
+</BorderPane>

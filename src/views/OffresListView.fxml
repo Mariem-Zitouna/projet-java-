@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="controllers.OffresListController"
+            styleClass="root-pane">
+    
+    <!-- Header -->
+    <top>
+        <HBox styleClass="content-container" alignment="CENTER_LEFT" spacing="20" 
+              style="-fx-background-color: linear-gradient(to right, #4A90E2, #5FA3E8); -fx-padding: 20;">
+            <Button text="← Retour" 
+                    styleClass="btn-outline"
+                    style="-fx-text-fill: white; -fx-border-color: white;"
+                    onAction="#handleRetour"/>
+            <Text text="🔍" style="-fx-font-size: 32px;"/>
+            <Label text="Rechercher des offres" 
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+        </HBox>
+    </top>
+    
+    <!-- Contenu central -->
+    <center>
+        <VBox spacing="20" styleClass="padding-large">
+            
+            <!-- Barre de recherche -->
+            <HBox spacing="15" alignment="CENTER_LEFT" styleClass="content-container">
+                <Label text="Rechercher:" style="-fx-font-weight: bold;"/>
+                <TextField fx:id="txtRecherche" 
+                           promptText="Titre, entreprise, type..."
+                           prefWidth="400"/>
+                
+                <ComboBox fx:id="comboCritere" 
+                          promptText="Critère"
+                          prefWidth="150"/>
+                
+                <Button text="🔍 Rechercher" 
+                        styleClass="btn-primary"
+                        onAction="#handleRecherche"/>
+                
+                <Button text="🔄 Réinitialiser" 
+                        styleClass="btn-outline"
+                        onAction="#handleReset"/>
+            </HBox>
+            
+            <!-- Message d'info -->
+            <Label fx:id="lblInfo" 
+                   text="" 
+                   styleClass="label-info"
+                   visible="false"/>
+            
+            <!-- TableView des offres -->
+            <TableView fx:id="tableOffres" 
+                       styleClass="table-view"
+                       VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn text="Titre" prefWidth="200" fx:id="colTitre"/>
+                    <TableColumn text="Type" prefWidth="120" fx:id="colType"/>
+                    <TableColumn text="Entreprise" prefWidth="150" fx:id="colEntreprise"/>
+                    <TableColumn text="Date publication" prefWidth="120" fx:id="colDate"/>
+                    <TableColumn text="Date expiration" prefWidth="120" fx:id="colExpiration"/>
+                    <TableColumn text="Candidatures" prefWidth="100" fx:id="colCandidatures"/>
+                </columns>
+            </TableView>
+            
+            <!-- Boutons d'action -->
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <Button fx:id="btnVoirDetails" 
+                        text="👁️ Voir détails" 
+                        styleClass="btn-outline"
+                        onAction="#handleVoirDetails"
+                        disable="true"/>
+                
+                <Button fx:id="btnPostuler" 
+                        text="✉️ Postuler" 
+                        styleClass="btn-success"
+                        onAction="#handlePostuler"
+                        disable="true"/>
+                
+                <Region HBox.hgrow="ALWAYS"/>
+                
+                <Label fx:id="lblNbOffres" 
+                       text="0 offre(s) disponible(s)" 
+                       style="-fx-font-weight: bold;"/>
+            </HBox>
+            
+        </VBox>
+    </center>
+    
+</BorderPane>

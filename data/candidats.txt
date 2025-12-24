@@ -1,0 +1,5 @@
+12345678|etudiant|zitoun|mar|m@email.com|5463693|m55|m1|bi|ihec
+12345687|etudiant|Ammouri|Fatna|fatma@gmail.com|22003557|123456|licence 2|Bi|IHEC Carthage
+12346578|alumni|Bahrouni|Wissou|wissou@gmail.com|22555666|1234567|2024|etudient|dauphine
+22333444|etudiant|okbi|maram|maram@gmail.com|22003447|654321|licence 2|informatique|IHEC Carthage
+11234567|etudiant|test|ahmed|test@test.com|12345678|test|Master 2|Informatique|IHEC

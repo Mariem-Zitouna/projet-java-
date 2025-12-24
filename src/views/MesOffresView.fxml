@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="controllers.MesOffresController"
+            styleClass="root-pane">
+    
+    <top>
+        <HBox styleClass="content-container" alignment="CENTER_LEFT" spacing="20" 
+              style="-fx-background-color: linear-gradient(to right, #8E44AD, #A569BD); -fx-padding: 20;">
+            <Button text="← Retour" 
+                    styleClass="btn-outline"
+                    style="-fx-text-fill: white; -fx-border-color: white;"
+                    onAction="#handleRetour"/>
+            <Text text="📋" style="-fx-font-size: 32px;"/>
+            <Label text="Mes offres publiées" 
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+        </HBox>
+    </top>
+    
+    <center>
+        <VBox spacing="20" styleClass="padding-large">
+            
+            <HBox spacing="30" alignment="CENTER">
+                <VBox styleClass="stats-card" spacing="10" alignment="CENTER" prefWidth="250">
+                    <Label text="Offres actives" styleClass="title"/>
+                    <Label fx:id="lblNbOffres" text="0" styleClass="value"/>
+                </VBox>
+            </HBox>
+            
+            <VBox spacing="15" VBox.vgrow="ALWAYS">
+                <Label text="Liste de vos offres" styleClass="title-small"/>
+                
+                <TableView fx:id="tableOffres" 
+                           styleClass="table-view"
+                           VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn text="Titre" prefWidth="220" fx:id="colTitre"/>
+                        <TableColumn text="Type" prefWidth="130" fx:id="colType"/>
+                        <TableColumn text="Date publication" prefWidth="130" fx:id="colDate"/>
+                        <TableColumn text="Date expiration" prefWidth="130" fx:id="colExpiration"/>
+                        <TableColumn text="Candidatures" prefWidth="110" fx:id="colCandidatures"/>
+                        <TableColumn text="Statut" prefWidth="100" fx:id="colStatut"/>
+                    </columns>
+                </TableView>
+            </VBox>
+            
+            <HBox spacing="15" alignment="CENTER_LEFT">
+                <Button fx:id="btnVoirCandidats" 
+                        text="👥 Voir les candidats" 
+                        styleClass="btn-primary"
+                        onAction="#handleVoirCandidats"
+                        disable="true"/>
+                
+                <Button fx:id="btnSupprimer" 
+                        text="🗑️ Supprimer l'offre" 
+                        styleClass="btn-danger"
+                        onAction="#handleSupprimer"
+                        disable="true"/>
+                
+                <Region HBox.hgrow="ALWAYS"/>
+                
+                <Button text="➕ Créer une nouvelle offre" 
+                        styleClass="btn-success"
+                        onAction="#handleCreerOffre"/>
+            </HBox>
+            
+        </VBox>
+    </center>
+    
+</BorderPane>

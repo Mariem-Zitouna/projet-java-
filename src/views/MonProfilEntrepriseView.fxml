@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="controllers.MonProfilEntrepriseController"
+            styleClass="root-pane">
+    
+    <top>
+        <HBox styleClass="content-container" alignment="CENTER_LEFT" spacing="20" 
+              style="-fx-background-color: linear-gradient(to right, #8E44AD, #A569BD); -fx-padding: 20;">
+            <Button text="← Retour" styleClass="btn-outline"
+                    style="-fx-text-fill: white; -fx-border-color: white;"
+                    onAction="#handleRetour"/>
+            <Text text="⚙️" style="-fx-font-size: 32px;"/>
+            <Label text="Mon profil entreprise" 
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+        </HBox>
+    </top>
+    
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="root-pane">
+            <VBox spacing="30" styleClass="padding-large">
+                
+                <VBox spacing="20" styleClass="content-container">
+                    <Label text="📋 Informations de l'entreprise" styleClass="title-small"/>
+                    
+                    <GridPane hgap="20" vgap="15">
+                        <Label text="Nom:" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <Label fx:id="lblNom" text="" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                        
+                        <Label text="Email:" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <Label fx:id="lblEmail" text="" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                        
+                        <Label text="Secteur:" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                        <TextField fx:id="txtSecteur" prefWidth="300" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                        
+                        <Label text="Adresse:" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                        <TextField fx:id="txtAdresse" prefWidth="300" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                        
+                        <Label text="Téléphone:" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                        <TextField fx:id="txtTelephone" prefWidth="300" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                    </GridPane>
+                </VBox>
+                
+                <Label fx:id="lblMessage" text="" styleClass="label-success" visible="false"/>
+                
+                <HBox spacing="15">
+                    <Button text="💾 Sauvegarder" styleClass="btn-success"
+                            onAction="#handleSave" prefWidth="200"/>
+                    <Button text="🔄 Annuler" styleClass="btn-outline"
+                            onAction="#handleCancel"/>
+                </HBox>
+                
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

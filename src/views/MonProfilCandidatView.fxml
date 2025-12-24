@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="controllers.MonProfilCandidatController"
+            styleClass="root-pane">
+    
+    <!-- Header -->
+    <top>
+        <HBox styleClass="content-container" alignment="CENTER_LEFT" spacing="20" 
+              style="-fx-background-color: linear-gradient(to right, #4A90E2, #5FA3E8); -fx-padding: 20;">
+            <Button text="← Retour" 
+                    styleClass="btn-outline"
+                    style="-fx-text-fill: white; -fx-border-color: white;"
+                    onAction="#handleRetour"/>
+            <Text text="⚙️" style="-fx-font-size: 32px;"/>
+            <Label text="Mon profil" 
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+        </HBox>
+    </top>
+    
+    <!-- Contenu central -->
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="root-pane">
+            <VBox spacing="30" styleClass="padding-large">
+                
+                <!-- Informations personnelles -->
+                <VBox spacing="20" styleClass="content-container">
+                    <Label text="📋 Informations personnelles" styleClass="title-small"/>
+                    
+                    <GridPane hgap="20" vgap="15">
+                        
+                        <!-- CIN -->
+                        <Label text="CIN:" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <Label fx:id="lblCIN" text="" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                        
+                        <!-- Nom -->
+                        <Label text="Nom:" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <Label fx:id="lblNom" text="" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                        
+                        <!-- Prénom -->
+                        <Label text="Prénom:" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                        <Label fx:id="lblPrenom" text="" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                        
+                        <!-- Email -->
+                        <Label text="Email:" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                        <Label fx:id="lblEmail" text="" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                        
+                        <!-- Téléphone -->
+                        <Label text="Téléphone:" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                        <TextField fx:id="txtTelephone" prefWidth="250" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                        
+                    </GridPane>
+                </VBox>
+                
+                <!-- Informations spécifiques (Étudiant/Alumni) -->
+                <VBox fx:id="containerSpecific" spacing="20" styleClass="content-container">
+                    <Label fx:id="lblTitleSpecific" text="🎓 Informations académiques" styleClass="title-small"/>
+                    
+                    <GridPane hgap="20" vgap="15">
+                        
+                        <!-- Champ 1 -->
+                        <Label fx:id="lblField1" text="Niveau:" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <TextField fx:id="txtField1" prefWidth="250" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                        
+                        <!-- Champ 2 -->
+                        <Label fx:id="lblField2" text="Filière:" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <TextField fx:id="txtField2" prefWidth="250" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                        
+                        <!-- Champ 3 -->
+                        <Label fx:id="lblField3" text="Établissement:" style="-fx-font-weight: bold;" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                        <TextField fx:id="txtField3" prefWidth="250" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                        
+                    </GridPane>
+                </VBox>
+                
+                <!-- Message -->
+                <Label fx:id="lblMessage" text="" styleClass="label-success" visible="false"/>
+                
+                <!-- Boutons -->
+                <HBox spacing="15">
+                    <Button text="💾 Sauvegarder les modifications" 
+                            styleClass="btn-success"
+                            onAction="#handleSave"
+                            prefWidth="250"/>
+                    
+                    <Button text="🔄 Annuler" 
+                            styleClass="btn-outline"
+                            onAction="#handleCancel"/>
+                </HBox>
+                
+            </VBox>
+        </ScrollPane>
+    </center>
+    
+</BorderPane>

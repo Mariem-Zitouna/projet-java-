@@ -1,0 +1,6 @@
+Projet Fin d'Etudes|developpeur java|yefhem f java|ey@gmail.com|2025-12-23|null|application mobile|node.js
+Alternance|data analyst|yefhem f data|ey@gmail.com|2025-12-23|null|2 jrs|6
+Stage|dev|dev java python|ey@gmail.com|2025-12-23|null|2|informatique
+Stage|Stage Dev Java|Développement Java Spring Boot|ey@gmail.com|2025-12-23|null|6|Informatique
+Stage|Stage Marketing|Gestion réseaux sociaux|ey@gmail.com|2025-12-23|null|3|Communication
+Projet Fin d'Etudes|PFE Application Mobile|Dev mobile React Native|ey@gmail.com|2025-12-23|null|App e-commerce|React, Node, MongoDB

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" 
+            xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="controllers.EntrepriseDashboardController"
+            styleClass="root-pane">
+    
+    <!-- Header -->
+    <top>
+        <HBox styleClass="content-container" alignment="CENTER_LEFT" spacing="20" 
+              style="-fx-background-color: linear-gradient(to right, #8E44AD, #A569BD); -fx-padding: 20;">
+            <Text text="🏢" style="-fx-font-size: 32px;"/>
+            <VBox>
+                <Label fx:id="lblNomEntreprise" 
+                       text="Bienvenue, [Entreprise]" 
+                       style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                <Label fx:id="lblSecteur" 
+                       text="[Secteur]" 
+                       style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="btnDeconnexion" 
+                    text="🚪 Déconnexion" 
+                    styleClass="btn-danger"
+                    onAction="#handleDeconnexion"/>
+        </HBox>
+    </top>
+    
+    <!-- Menu latéral -->
+    <left>
+        <VBox spacing="10" styleClass="content-container" 
+              style="-fx-min-width: 250; -fx-background-color: #ECF0F1;">
+            <Label text="NAVIGATION" style="-fx-font-weight: bold; -fx-font-size: 16px;"/>
+            <Separator/>
+            
+            <Button text="📊 Tableau de bord" 
+                    styleClass="btn-outline"
+                    onAction="#handleDashboard"
+                    maxWidth="Infinity"/>
+            
+            <Button text="📋 Mes offres" 
+                    styleClass="btn-outline"
+                    onAction="#handleOffres"
+                    maxWidth="Infinity"/>
+            
+            <Button text="➕ Créer une offre" 
+                    styleClass="btn-outline"
+                    onAction="#handleCreerOffre"
+                    maxWidth="Infinity"/>
+            
+            <Button text="⭐ Ma wishlist" 
+                    styleClass="btn-outline"
+                    onAction="#handleWishlist"
+                    maxWidth="Infinity"/>
+            
+            <Button text="💬 Forum" 
+                    styleClass="btn-outline"
+                    onAction="#handleForum"
+                    maxWidth="Infinity"/>
+            
+            <Button text="⚙️ Mon profil" 
+                    styleClass="btn-outline"
+                    onAction="#handleProfil"
+                    maxWidth="Infinity"/>
+        </VBox>
+    </left>
+    
+    <!-- Contenu central -->
+    <center>
+        <VBox spacing="30" styleClass="padding-large">
+            
+            <Label text="📊 Vue d'ensemble" styleClass="title-medium"/>
+            
+            <!-- Statistiques -->
+            <HBox spacing="30" alignment="CENTER">
+                
+                <VBox styleClass="stats-card" spacing="10" alignment="CENTER" prefWidth="200">
+                    <Label text="Offres publiées" styleClass="title"/>
+                    <Label fx:id="lblNbOffres" text="0" styleClass="value"/>
+                </VBox>
+                
+                <VBox styleClass="stats-card" spacing="10" alignment="CENTER" prefWidth="200">
+                    <Label text="Candidatures reçues" styleClass="title"/>
+                    <Label fx:id="lblNbCandidatures" text="0" styleClass="value"/>
+                </VBox>
+                
+                <VBox styleClass="stats-card" spacing="10" alignment="CENTER" prefWidth="200">
+                    <Label text="Candidats en wishlist" styleClass="title"/>
+                    <Label fx:id="lblNbWishlist" text="0" styleClass="value"/>
+                </VBox>
+                
+            </HBox>
+            
+            <!-- Actions rapides -->
+            <VBox spacing="15">
+                <Label text="⚡ Actions rapides" styleClass="title-small"/>
+                
+                <HBox spacing="20">
+                    <Button text="➕ Créer une nouvelle offre" 
+                            styleClass="btn-success"
+                            onAction="#handleCreerOffre"
+                            prefWidth="250"/>
+                    
+                    <Button text="📋 Gérer mes offres" 
+                            styleClass="btn-secondary"
+                            onAction="#handleOffres"
+                            prefWidth="250"/>
+                </HBox>
+            </VBox>
+            
+        </VBox>
+    </center>
+    
+</BorderPane>

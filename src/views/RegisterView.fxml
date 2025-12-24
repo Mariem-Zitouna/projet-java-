@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.text.Text?>
+
+<VBox xmlns="http://javafx.com/javafx/17" 
+      xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="controllers.RegisterController"
+      alignment="CENTER" 
+      spacing="20" 
+      styleClass="root-pane"
+      prefWidth="700" 
+      prefHeight="700">
+    
+    <ScrollPane fitToWidth="true" styleClass="root-pane">
+        <!-- Container principal -->
+        <VBox alignment="CENTER" spacing="25" styleClass="content-container" maxWidth="600">
+            
+            <!-- Icône et Titre -->
+            <VBox alignment="CENTER" spacing="10">
+                <Text fx:id="iconText" text="👤" style="-fx-font-size: 48px;"/>
+                <Label fx:id="lblTitle" 
+                       text="Inscription Candidat" 
+                       styleClass="title-medium"/>
+                <Label text="Créez votre compte" 
+                       styleClass="subtitle"/>
+            </VBox>
+            
+            <!-- Sélection type de candidat (visible seulement pour candidat) -->
+            <VBox fx:id="candidatTypeContainer" 
+                  spacing="10" 
+                  alignment="CENTER"
+                  visible="true"
+                  managed="true">
+                <Label text="Type de profil" style="-fx-font-weight: bold;"/>
+                <HBox spacing="20" alignment="CENTER">
+                    <ToggleButton fx:id="btnEtudiant" 
+                                  text="Étudiant" 
+                                  styleClass="btn-outline"
+                                  onAction="#handleTypeChange"
+                                  selected="true"/>
+                    <ToggleButton fx:id="btnAlumni" 
+                                  text="Alumni" 
+                                  styleClass="btn-outline"
+                                  onAction="#handleTypeChange"/>
+                </HBox>
+            </VBox>
+            
+            <!-- Formulaire -->
+            <GridPane hgap="15" vgap="15" alignment="CENTER">
+                
+                <!-- CIN (Candidat seulement) -->
+                <Label fx:id="lblCIN" 
+                       text="CIN (8 chiffres) *" 
+                       style="-fx-font-weight: bold;" 
+                       GridPane.columnIndex="0" 
+                       GridPane.rowIndex="0"/>
+                <TextField fx:id="txtCIN" 
+                           promptText="12345678"
+                           prefWidth="250"
+                           visible="true"
+                           managed="true"
+                           GridPane.columnIndex="1" 
+                           GridPane.rowIndex="0"/>
+                
+                <!-- Nom -->
+                <Label text="Nom *" 
+                       style="-fx-font-weight: bold;" 
+                       GridPane.columnIndex="0" 
+                       GridPane.rowIndex="1"/>
+                <TextField fx:id="txtNom" 
+                           promptText="Nom"
+                           prefWidth="250"
+                           GridPane.columnIndex="1" 
+                           GridPane.rowIndex="1"/>
+                
+                <!-- Prénom (Candidat) / Secteur (Entreprise) -->
+                <Label fx:id="lblField2" 
+                       text="Prénom *" 
+                       style="-fx-font-weight: bold;" 
+                       GridPane.columnIndex="0" 
+                       GridPane.rowIndex="2"/>
+                <TextField fx:id="txtField2" 
+                           promptText="Prénom"
+                           prefWidth="250"
+                           GridPane.columnIndex="1" 
+                           GridPane.rowIndex="2"/>
+                
+                <!-- Email -->
+                <Label text="Email *" 
+                       style="-fx-font-weight: bold;" 
+                       GridPane.columnIndex="0" 
+                       GridPane.rowIndex="3"/>
+                <TextField fx:id="txtEmail" 
+                           promptText="exemple@email.com"
+                           prefWidth="250"
+                           GridPane.columnIndex="1" 
+                           GridPane.rowIndex="3"/>
+                
+                <!-- Téléphone -->
+                <Label text="Téléphone *" 
+                       style="-fx-font-weight: bold;" 
+                       GridPane.columnIndex="0" 
+                       GridPane.rowIndex="4"/>
+                <TextField fx:id="txtTelephone" 
+                           promptText="+216 XX XXX XXX"
+                           prefWidth="250"
+                           GridPane.columnIndex="1" 
+                           GridPane.rowIndex="4"/>
+                
+                <!-- Mot de passe -->
+                <Label text="Mot de passe *" 
+                       style="-fx-font-weight: bold;" 
+                       GridPane.columnIndex="0" 
+                       GridPane.rowIndex="5"/>
+                <PasswordField fx:id="txtPassword" 
+                               promptText="Mot de passe"
+                               prefWidth="250"
+                               GridPane.columnIndex="1" 
+                               GridPane.rowIndex="5"/>
+                
+                <!-- Champs spécifiques dynamiques -->
+                
+                <!-- Champ spécifique 1 -->
+                <Label fx:id="lblSpecific1" 
+                       text="Niveau *" 
+                       style="-fx-font-weight: bold;" 
+                       GridPane.columnIndex="0" 
+                       GridPane.rowIndex="6"/>
+                <TextField fx:id="txtSpecific1" 
+                           promptText="Ex: Licence 3"
+                           prefWidth="250"
+                           GridPane.columnIndex="1" 
+                           GridPane.rowIndex="6"/>
+                
+                <!-- Champ spécifique 2 -->
+                <Label fx:id="lblSpecific2" 
+                       text="Filière *" 
+                       style="-fx-font-weight: bold;" 
+                       GridPane.columnIndex="0" 
+                       GridPane.rowIndex="7"/>
+                <TextField fx:id="txtSpecific2" 
+                           promptText="Ex: Informatique"
+                           prefWidth="250"
+                           GridPane.columnIndex="1" 
+                           GridPane.rowIndex="7"/>
+                
+                <!-- Champ spécifique 3 -->
+                <Label fx:id="lblSpecific3" 
+                       text="Établissement *" 
+                       style="-fx-font-weight: bold;" 
+                       GridPane.columnIndex="0" 
+                       GridPane.rowIndex="8"/>
+                <TextField fx:id="txtSpecific3" 
+                           promptText="Ex: HEC Carthage"
+                           prefWidth="250"
+                           GridPane.columnIndex="1" 
+                           GridPane.rowIndex="8"/>
+                
+            </GridPane>
+            
+            <!-- Message d'erreur -->
+            <Label fx:id="lblError" 
+                   text="" 
+                   styleClass="label-danger"
+                   wrapText="true"
+                   visible="false"/>
+            
+            <!-- Bouton S'inscrire -->
+            <Button fx:id="btnRegister" 
+                    text="S'INSCRIRE" 
+                    styleClass="btn-success"
+                    onAction="#handleRegister"
+                    minWidth="400"
+                    prefHeight="45"/>
+            
+            <!-- Lien connexion -->
+            <Label fx:id="lblLoginLink" 
+                   text="Vous avez déjà un compte ? Connectez-vous" 
+                   style="-fx-text-fill: #4A90E2; -fx-cursor: hand; -fx-underline: true;"
+                   onMouseClicked="#handleGoToLogin"/>
+            
+            <!-- Bouton retour -->
+            <Button fx:id="btnBack" 
+                    text="← Retour" 
+                    styleClass="btn-back"
+                    onAction="#handleBack"/>
+            
+        </VBox>
+    </ScrollPane>
+    
+</VBox>
